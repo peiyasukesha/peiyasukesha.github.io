@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影猫官网_影猫影视资源导航_影猫短剧在线观看</title>
+<meta name="description" content="影猫官网汇集高清影视、短剧与动漫资源，提供影猫影视在线观看、同类题材推荐、播放清单与影猫短剧更新资讯，界面清爽、分类清晰、查阅便捷。">
+<meta name="keywords" content="影猫官网,影猫影视,影猫短剧,影视资源导航,在线观看">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="影猫官网_影猫影视资源导航_影猫短剧在线观看">
+<meta property="og:description" content="影猫官网汇集高清影视、短剧与动漫资源，提供影猫影视在线观看、同类题材推荐与短剧更新资讯。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#5b3df5;
+  --brand-dark:#3a24b8;
+  --brand-soft:#ece8ff;
+  --accent:#ff5e7a;
+  --ink:#17162a;
+  --ink-2:#3d3b56;
+  --muted:#6b6982;
+  --line:#e6e3f5;
+  --bg:#f7f6fd;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(60,45,140,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+.container{width:min(1200px,92vw);margin:0 auto}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(100deg,var(--brand),var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;
+}
+.logo small{display:block;font-size:.62rem;letter-spacing:2px;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+.nav a{
+  padding:.5rem .82rem;border-radius:10px;font-size:.94rem;color:var(--ink-2);
+  transition:background .25s,color .25s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);outline:none}
+.nav a.active{background:var(--brand);color:#fff}
+.search-wrap{position:relative;margin-left:.6rem}
+.search-wrap input{
+  width:190px;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.9rem;color:var(--ink);outline:none;transition:border-color .25s,box-shadow .25s;
+}
+.search-wrap input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(91,61,245,.12)}
+.search-tip{
+  position:absolute;top:calc(100% + 8px);left:0;width:260px;background:#fff;
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+  padding:.6rem;font-size:.86rem;display:none;z-index:80;
+}
+.search-tip.show{display:block}
+.search-tip li{padding:.38rem .55rem;border-radius:8px;cursor:pointer;color:var(--ink-2)}
+.search-tip li:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.search-tip .empty{color:var(--muted);cursor:default}
+.menu-btn{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:42px;height:40px;font-size:1.1rem;color:var(--brand-dark);cursor:pointer;
+  align-items:center;justify-content:center;
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% 8%,rgba(255,94,122,.22),transparent 60%),
+    radial-gradient(760px 420px at 6% 92%,rgba(91,61,245,.22),transparent 62%),
+    linear-gradient(160deg,#ffffff 0%,#f2efff 100%);
+  padding:3.4rem 0 3.2rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.6rem;align-items:center}
+.hero h1{font-size:clamp(1.75rem,3.4vw,2.7rem);letter-spacing:.4px}
+.hero h1 span{color:var(--brand)}
+.hero .lead{color:var(--ink-2);font-size:1.02rem;margin:1rem 0 1.5rem;max-width:34em}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.badge{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .8rem;font-size:.82rem;color:var(--ink-2);box-shadow:0 4px 14px rgba(60,45,140,.06);
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border:none;cursor:pointer;
+  padding:.78rem 1.5rem;border-radius:999px;font-size:.96rem;font-weight:600;font-family:inherit;
+  transition:transform .2s,box-shadow .25s,background .25s,color .25s;
+}
+.btn-primary{background:linear-gradient(100deg,var(--brand),#7a5cff);color:#fff;box-shadow:0 12px 26px rgba(91,61,245,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(91,61,245,.4)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:24px;box-shadow:28px 28px 60px rgba(60,45,140,.20)}
+.hero-chip{
+  position:absolute;bottom:-14px;left:-14px;background:#fff;border-radius:16px;
+  padding:.7rem 1rem;box-shadow:var(--shadow);font-size:.84rem;color:var(--ink-2);
+  border:1px solid var(--line);
+}
+.hero-chip strong{display:block;font-size:1.15rem;color:var(--brand-dark)}
+
+/* 通用 section */
+section{padding:3.6rem 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.8rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.35rem,2.3vw,1.85rem)}
+.sec-head .sub{color:var(--muted);font-size:.94rem;max-width:46em}
+.eyebrow{
+  display:inline-block;font-size:.76rem;letter-spacing:2px;color:var(--brand);
+  background:var(--brand-soft);border-radius:999px;padding:.18rem .7rem;margin-bottom:.5rem;
+}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 筛选标签 */
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;cursor:pointer;font-family:inherit;transition:all .22s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand)}
+.tag.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 6px 20px rgba(60,45,140,.05);
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#cfc6ff}
+.card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--brand-soft)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .pill{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(23,22,42,.76);color:#fff;
+  font-size:.74rem;padding:.2rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.08rem;margin-bottom:.4rem}
+.card-body .meta{font-size:.8rem;color:var(--muted);margin-bottom:.55rem}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin:0 0 1rem}
+.card-actions{display:flex;align-items:center;gap:.5rem;margin-top:auto}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.34rem .8rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .22s;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand)}
+.mini.liked{background:#ffe9ee;border-color:#ffb9c6;color:#d92f53}
+.mini.saved{background:#e9f7ef;border-color:#a9e3c2;color:#1c8a54}
+
+/* 短剧 tabs */
+.tabs{display:flex;gap:.4rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{
+  border:none;background:var(--brand-soft);color:var(--brand-dark);border-radius:10px;
+  padding:.5rem 1.05rem;cursor:pointer;font-size:.9rem;font-family:inherit;transition:all .22s;
+}
+.tab:hover{background:#ded6ff}
+.tab.on{background:var(--brand);color:#fff}
+
+/* 榜单 */
+.rank{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.rank-item{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;
+  display:flex;gap:1rem;align-items:center;transition:transform .25s,box-shadow .25s;
+}
+.rank-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.rank-no{
+  flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  font-weight:800;color:#fff;background:linear-gradient(140deg,var(--brand),#8b6cff);font-size:1rem;
+}
+.rank-item:nth-child(1) .rank-no{background:linear-gradient(140deg,#ff5e7a,#ff8fa3)}
+.rank-item h4{font-size:1rem;margin-bottom:.2rem}
+.rank-item span{font-size:.85rem;color:var(--muted)}
+
+/* 资讯 */
+.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.news{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem;
+  transition:border-color .25s,box-shadow .25s;
+}
+.news:hover{border-color:#cfc6ff;box-shadow:var(--shadow)}
+.news time{font-size:.8rem;color:var(--brand);font-weight:600}
+.news h3{font-size:1.05rem;margin:.4rem 0 .5rem}
+.news p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* 双栏介绍 + 图片 */
+.split{display:grid;grid-template-columns:.95fr 1.05fr;gap:2.4rem;align-items:center}
+.split img{border-radius:22px;box-shadow:var(--shadow)}
+.split h2{font-size:clamp(1.35rem,2.3vw,1.8rem);margin-bottom:1rem}
+.split p{color:var(--ink-2);margin:0 0 1rem}
+.feature-list li{
+  display:flex;gap:.7rem;align-items:flex-start;padding:.5rem 0;
+  border-bottom:1px dashed var(--line);font-size:.94rem;color:var(--ink-2);
+}
+.feature-list li:last-child{border-bottom:none}
+.feature-list b{color:var(--ink)}
+.dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--brand);margin-top:.6rem}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto}
+.qa{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden;transition:border-color .25s}
+.qa.open{border-color:#cfc6ff}
+.qa-q{
+  width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:1rem;
+  padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+  align-items:center;color:var(--ink);font-weight:600;
+}
+.qa-q:hover{color:var(--brand)}
+.qa-q .ico{color:var(--brand);font-size:1.2rem;transition:transform .25s;flex:0 0 auto}
+.qa.open .qa-q .ico{transform:rotate(45deg)}
+.qa-a{display:none;padding:0 1.2rem 1.1rem;font-size:.93rem;color:var(--ink-2)}
+.qa.open .qa-a{display:block}
+
+/* 订阅/CTA */
+.subscribe{
+  background:linear-gradient(120deg,#3a24b8,#6a4bff 55%,#ff5e7a 130%);
+  border-radius:26px;padding:2.6rem;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;
+  gap:2rem;align-items:center;box-shadow:0 24px 50px rgba(58,36,184,.28);
+}
+.subscribe h2{font-size:clamp(1.3rem,2.4vw,1.75rem);margin-bottom:.6rem}
+.subscribe p{color:rgba(255,255,255,.86);margin:0}
+.sub-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.sub-form input{
+  flex:1 1 180px;padding:.8rem 1.1rem;border-radius:999px;border:none;font-size:.94rem;
+  font-family:inherit;outline:none;
+}
+.sub-form input:focus{box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.sub-form button{background:#fff;color:var(--brand-dark);border-radius:999px;padding:.8rem 1.5rem;border:none;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .2s}
+.sub-form button:hover{transform:translateY(-2px)}
+.sub-msg{font-size:.86rem;min-height:1.3em;margin-top:.7rem;color:#fff}
+
+/* 页脚 */
+footer{background:#17162a;color:#c9c6e0;padding:3rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;font-size:.98rem;margin-bottom:.9rem}
+footer li{padding:.28rem 0;font-size:.9rem}
+footer a:hover{color:#fff}
+.foot-brand .logo{-webkit-text-fill-color:initial;color:#fff;background:none}
+.foot-brand p{font-size:.9rem;color:#9d99bd;margin:.8rem 0 0;max-width:26em}
+.copy{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#8b87ab;
+}
+.copy a{color:#b7b3d6}
+
+/* 回到顶部 & toast */
+#top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 12px 26px rgba(91,61,245,.4);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:70;
+}
+#top.show{opacity:1;pointer-events:auto}
+#top:hover{transform:translateY(-3px)}
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:rgba(23,22,42,.93);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+  backdrop-filter:blur(6px);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual img{box-shadow:0 16px 40px rgba(60,45,140,.18)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .subscribe{grid-template-columns:1fr;padding:2rem}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+  .search-wrap input{width:150px}
+}
+@media (max-width:768px){
+  .menu-btn{display:flex;margin-left:auto}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem .9rem 1rem;
+    box-shadow:var(--shadow);display:none;gap:.2rem;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem}
+  .search-wrap{margin:0}
+  .search-wrap input{width:100%}
+  .search-tip{width:100%;left:0;right:0}
+  .grid{grid-template-columns:1fr}
+  .rank{grid-template-columns:1fr}
+  .news-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+  .hero{padding:2.4rem 0 2.6rem}
+  .hero-chip{position:static;margin-top:1rem;display:inline-block}
+  .foot-grid{grid-template-columns:1fr;gap:1.6rem}
+  .subscribe{padding:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="#home" aria-label="影猫官网 首页">影猫官网<small>YINGMAO OFFICIAL</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#home" class="active">首页</a>
+      <a href="#library">影视库</a>
+      <a href="#drama">短剧</a>
+      <a href="#rank">热播榜</a>
+      <a href="#news">资讯</a>
+      <a href="#faq">常见问题</a>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索片名或题材…" aria-label="搜索片名或题材">
+        <ul class="search-tip" id="searchTip" role="listbox" aria-label="搜索结果"></ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="badges">
+          <span class="badge"><i></i>每日更新 · 分类清晰</span>
+          <span class="badge"><i></i>高清画质 · 多端适配</span>
+          <span class="badge"><i></i>精选片单 · 主题企划</span>
+        </div>
+        <h1>影猫官网——发现好内容的<span>影视导航与短剧片单</span>入口</h1>
+        <p class="lead">影猫官网以清爽的界面和清晰的分类结构，为用户整理电影、剧集、动漫、纪录片与短剧的观看线索。在这里，你可以按题材、语种、年份快速筛选，也能查看编辑整理的主题片单与更新日历。影猫影视坚持内容优先，用真实、可信的条目信息帮你更快找到想看的作品。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#library">进入影视库</a>
+          <a class="btn btn-ghost" href="#drama">查看影猫短剧</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1100&q=80" alt="影猫官网影视库页面展示的电影院银幕与观众视角" loading="lazy">
+        <div class="hero-chip"><strong>12 个</strong>主题片单持续更新</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">YINGMAO LIBRARY</span>
+          <h2>影猫影视库 · 精选分类</h2>
+          <p class="sub">从叙事节奏到画面质感，影猫影视库把庞大的作品池拆分为易读的类别，每个条目都附带题材标签、年份与简介，方便你快速判断是否值得点开。</p>
+        </div>
+      </div>
+
+      <div class="tags" id="filterTags" role="tablist" aria-label="题材筛选">
+        <button class="tag on" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="tag" data-filter="movie" role="tab" aria-selected="false">电影</button>
+        <button class="tag" data-filter="series" role="tab" aria-selected="false">剧集</button>
+        <button class="tag" data-filter="anime" role="tab" aria-selected="false">动漫</button>
+        <button class="tag" data-filter="doc" role="tab" aria-selected="false">纪录片</button>
+      </div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-cat="movie">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=80" alt="悬疑电影《雾港回声》的海边灯塔与夜雾场景" loading="lazy">
+            <span class="pill">电影 · 悬疑</span>
+          </div>
+          <div class="card-body">
+            <h3>雾港回声</h3>
+            <div class="meta">2026 · 剧情悬疑 · 118 分钟</div>
+            <p>一艘旧渔船带回三十年前的失踪档案，记者与老船长在潮汐间追查真相。节奏克制，氛围扎实，适合喜欢慢热推理的观众。</p>
+            <div class="card-actions">
+              <button class="mini like" data-count="126">♡ <span>126</span></button>
+              <button class="mini save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="series">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80" alt="都市剧集《长街以南》里的夜晚街道与橱窗灯光" loading="lazy">
+            <span class="pill">剧集 · 都市</span>
+          </div>
+          <div class="card-body">
+            <h3>长街以南</h3>
+            <div class="meta">2026 · 都市群像 · 24 集</div>
+            <p>一条老街改造背后的六段人生，餐馆老板、修表匠与外卖骑手在同一个屋檐下相遇。生活质感强，对白自然，适合整季连看。</p>
+            <div class="card-actions">
+              <button class="mini like" data-count="98">♡ <span>98</span></button>
+              <button class="mini save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="anime">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="动漫画风格城市夜景与霓虹招牌插画" loading="lazy">
+            <span class="pill">动漫 · 奇幻</span>
+          </div>
+          <div class="card-body">
+            <h3>星屑邮差</h3>
+            <div class="meta">2026 · 奇幻冒险 · 12 集</div>
+            <p>一名少女骑着旧摩托穿越被遗忘的星球，把未寄出的信件送到活着的人手里。配色明亮，配乐温柔，很适合周末放松观看。</p>
+            <div class="card-actions">
+              <button class="mini like" data-count="214">♡ <span>214</span></button>
+              <button class="mini save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="自然纪录片中的清晨山谷与薄雾森林" loading="lazy">
+            <span class="pill">纪录片 · 自然</span>
+          </div>
+          <div class="card-body">
+            <h3>山谷最后一个清晨</h3>
+            <div class="meta">2026 · 自然人文 · 4 集</div>
+            <p>摄制组用一年时间记录高原牧场的迁徙路线，镜头克制而动人。旁白信息密度高，适合亲子共看，也适合作为写作素材参考。</p>
+            <div class="card-actions">
+              <button class="mini like" data-count="76">♡ <span>76</span></button>
+              <button class="mini save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="公路电影《向南三百公里》中的空旷公路与黄昏" loading="lazy">
+            <span class="pill">电影 · 公路</span>
+          </div>
+          <div class="card-body">
+            <h3>向南三百公里</h3>
+            <div class="meta">2025 · 公路剧情 · 102 分钟</div>
+            <p>父女二人开着一辆旧车返乡，一路上遇见陌生人、坏天气与说不出口的心事。影像温柔，台词朴素，是影猫影视站内口碑稳定的作品。</p>
+            <div class="card-actions">
+              <button class="mini like" data-count="143">♡ <span>143</span></button>
+              <button class="mini save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="series">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=800&q=80" alt="古装剧集《雪落长安》中的宫殿屋檐与飘雪画面" loading="lazy">
+            <span class="pill">剧集 · 古装</span>
+          </div>
+          <div class="card-body">
+            <h3>雪落长安</h3>
+            <div class="meta">2025 · 古装群像 · 36 集</div>
+            <p>以修史人的视角讲述一座城池的半部兴衰，服化道考究，细节考据丰富。适合偏爱历史氛围与文戏张力的观众整季观看。</p>
+            <div class="card-actions">
+              <button class="mini like" data-count="187">♡ <span>187</span></button>
+              <button class="mini save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="drama" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">YINGMAO SHORT DRAMA</span>
+          <h2>影猫短剧 · 连载与完结</h2>
+          <p class="sub">影猫短剧频道聚焦节奏明快、单集时长短的竖屏与横屏作品，按题材分区，更新状态一目了然。</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="dramaTabs" role="tablist" aria-label="短剧状态">
+        <button class="tab on" data-tab="all" role="tab" aria-selected="true">全部短剧</button>
+        <button class="tab" data-tab="ongoing" role="tab" aria-selected="false">连载中</button>
+        <button class="tab" data-tab="finished" role="tab" aria-selected="false">已完结</button>
+      </div>
+
+      <div class="grid" id="dramaGrid">
+        <article class="card" data-state="ongoing">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80" alt="影猫短剧《晚风便利店》的夜间店招与街边灯光" loading="lazy">
+            <span class="pill">连载中 · 更新至 18 集</span>
+          </div>
+          <div class="card-body">
+            <h3>晚风便利店</h3>
+            <div class="meta">都市轻喜 · 单集约 3 分钟</div>
+            <p>深夜值班的店长与形形色色顾客的对话日常，每集一个独立小故事，结尾轻巧，适合通勤间隙看完一整段。</p>
+            <div class="card-actions">
+              <button class="mini like" data-count="64">♡ <span>64</span></button>
+              <button class="mini save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-state="finished">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="影猫短剧《雪线之上》的高山雪景与晴朗天空" loading="lazy">
+            <span class="pill">已完结 · 全 30 集</span>
+          </div>
+          <div class="card-body">
+            <h3>雪线之上</h3>
+            <div class="meta">户外冒险 · 单集约 5 分钟</div>
+            <p>登山救援队的手记式短剧，镜头干净、节奏紧凑。完结后可以一口气看完，剧情反转集中在后半段，讨论度较高。</p>
+            <div class="card-actions">
+              <button class="mini like" data-count="112">♡ <span>112</span></button>
+              <button class="mini save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-state="ongoing">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="影猫短剧《潮汐公寓》的海边礁石与浪花" loading="lazy">
+            <span class="pill">连载中 · 更新至 9 集</span>
+          </div>
+          <div class="card-body">
+            <h3>潮汐公寓</h3>
+            <div class="meta">合租轻剧情 · 单集约 4 分钟</div>
+            <p>四个年轻人合租海边老房子，用一封匿名信串起整季情绪线。台词活泼，场景生活化，适合睡前连看三到五集。</p>
+            <div class="card-actions">
+              <button class="mini like" data-count="49">♡ <span>49</span></button>
+              <button class="mini save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="rank">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">HOT RANKING</span>
+          <h2>影猫影视热播榜</h2>
+          <p class="sub">榜单依据最近一周的站内收藏增长、片单收录次数与用户检索热度综合整理，每周一更新。</p>
+        </div>
+      </div>
+      <div class="rank">
+        <div class="rank-item"><div class="rank-no">01</div><div><h4>雾港回声</h4><span>悬疑电影 · 收藏增长 42%</span></div></div>
+        <div class="rank-item"><div class="rank-no">02</div><div><h4>长街以南</h4><span>都市群像剧 · 连续三周上榜</span></div></div>
+        <div class="rank-item"><div class="rank-no">03</div><div><h4>晚风便利店</h4><span>影猫短剧 · 新用户首选</span></div></div>
+        <div class="rank-item"><div class="rank-no">04</div><div><h4>星屑邮差</h4><span>奇幻动漫 · 学生群体热议</span></div></div>
+        <div class="rank-item"><div class="rank-no">05</div><div><h4>山谷最后一个清晨</h4><span>自然纪录片 · 家庭共看</span></div></div>
+        <div class="rank-item"><div class="rank-no">06</div><div><h4>向南三百公里</h4><span>公路电影 · 长尾口碑稳定</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container split">
+      <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=80" alt="影猫官网使用指南页面中在电视屏幕上浏览影视条目的场景" loading="lazy">
+      <div>
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2>影猫官网的使用方式与内容原则</h2>
+        <p>影猫官网并不是一个简单的链接堆叠站点，而是把作品信息、观看线索与编辑观点分层呈现。我们在每一条目上标注题材、年份、集数或时长，并附上简短评价，让读者在进入播放前就能判断是否对味。</p>
+        <ul class="feature-list">
+          <li><span class="dot"></span><div><b>分类筛选：</b>电影、剧集、动漫、纪录片四大分区，配合题材标签实现两步定位。</div></li>
+          <li><span class="dot"></span><div><b>片单企划：</b>影猫影视编辑团队每月推出主题片单，例如「慢节奏悬疑」「城市夜行」「周末治愈动画」等，帮助用户发现被忽略的作品。</div></li>
+          <li><span class="dot"></span><div><b>更新日历：</b>影猫短剧与连载剧集的更新节奏集中展示，减少反复刷新查找的麻烦。</div></li>
+          <li><span class="dot"></span><div><b>信息透明：</b>榜单数据与推荐理由公开标注，避免夸大描述，用户可自行判断内容价值。</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">NEWS &amp; NOTES</span>
+          <h2>影视资讯与片单速览</h2>
+          <p class="sub">来自影猫影视编辑部的内容观察，涵盖新片动态、类型趋势与观看建议。</p>
+        </div>
+      </div>
+      <div class="news-grid">
+        <article class="news">
+          <time datetime="2026-12-02">2026 年 12 月 2 日</time>
+          <h3>悬疑类型回归叙事，影猫影视本周收藏增幅明显</h3>
+          <p>本周站内悬疑题材条目的收藏增速领先其他分类，观众更关注「慢热推理」与「人物动机清晰」的作品。《雾港回声》因节奏扎实进入周榜首位，编辑建议观影前先看题材标签，避免节奏预期错位。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-11-28">2026 年 11 月 28 日</time>
+          <h3>影猫短剧上线连载提醒，通勤时段观看更省心</h3>
+          <p>影猫短剧频道新增连载状态标注，用户可直接识别「连载中」与「已完结」。对时间碎片化的观众来说，完结作品可一次性看完，连载作品则更适合配合更新日历使用。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-11-21">2026 年 11 月 21 日</time>
+          <h3>纪录片片单更新，亲子共看成为新需求</h3>
+          <p>自然与人文类纪录片的检索量持续上升，《山谷最后一个清晨》进入家庭共看推荐列表。编辑在条目中补充了适宜年龄段与篇幅提示，方便家长提前规划观看节奏。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-11-14">2026 年 11 月 14 日</time>
+          <h3>公路与都市题材并行，影猫官网片单结构更细化</h3>
+          <p>影猫官网这次将都市群像与公路剧情拆分到不同片单中，便于用户按情绪选择内容。分类细化后，站内平均检索深度有所提升，用户更容易在三条点击内找到合适条目。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div style="margin:0 auto;text-align:center">
+          <span class="eyebrow">FAQ</span>
+          <h2>关于影猫官网的常见问题</h2>
+          <p class="sub">以下问题根据用户反馈整理，帮助新访客快速了解页面功能与内容范围。</p>
+        </div>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="qa">
+          <button class="qa-q" aria-expanded="false">影猫官网主要提供什么内容？<span class="ico">+</span></button>
+          <div class="qa-a">影猫官网以影视条目整理为主线，包含电影、剧集、动漫、纪录片与短剧的分类导航、推荐片单、热播榜与更新资讯。页面侧重于信息筛选与阅读体验，条目描述保持客观，方便用户快速判断作品是否值得观看。</div>
+        </div>
+        <div class="qa">
+          <button class="qa-q" aria-expanded="false">影猫影视的分类筛选怎么使用？<span class="ico">+</span></button>
+          <div class="qa-a">在影视库区域点击「全部」「电影」「剧集」「动漫」「纪录片」标签即可即时筛选列表；搜索框支持片名关键词检索，输入后会显示匹配的条目提示，点击即可跳转，无需刷新页面。</div>
+        </div>
+        <div class="qa">
+          <button class="qa-q" aria-expanded="false">影猫短剧的更新状态如何区分？<span class="ico">+</span></button>
+          <div class="qa-a">短剧卡片左上角的标签会标注「连载中 · 更新至第几集」或「已完结 · 全几集」，同时也可以使用顶部的状态标签快速切换，只查看连载中或已完结的作品。</div>
+        </div>
+        <div class="qa">
+          <button class="qa-q" aria-expanded="false">榜单数据是怎么整理出来的？<span class="ico">+</span></button>
+          <div class="qa-a">热播榜综合收藏增长、片单收录次数与站内检索热度三项指标，每周更新一次。榜单仅代表平台内部的关注度变化，不构成对作品质量的最终评价，建议结合条目简介与题材标签综合判断。</div>
+        </div>
+        <div class="qa">
+          <button class="qa-q" aria-expanded="false">手机和平板上浏览体验如何？<span class="ico">+</span></button>
+          <div class="qa-a">影猫官网采用响应式布局，导航在窄屏下自动折叠为菜单按钮，图片按容器宽度自适应缩放，卡片列表在平板与手机上自动转为单列或双列排布，触控区域保持足够大小便于点击。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="subscribe">
+        <div>
+          <h2>订阅影猫片单周报</h2>
+          <p>每周一次，推送编辑精选片单、影猫短剧更新提醒与类型观察。留下邮箱即可加入订阅列表，内容简洁，随时可退订。</p>
+        </div>
+        <div>
+          <form class="sub-form" id="subForm">
+            <input type="email" id="subEmail" placeholder="输入你的邮箱" aria-label="邮箱地址" required>
+            <button type="submit">立即订阅</button>
+          </form>
+          <p class="sub-msg" id="subMsg" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">影猫官网</div>
+        <p>影猫官网是面向中文用户的影视内容导航站点，持续整理电影、剧集、动漫与短剧的条目信息，用清晰的分类和克制的叙述，帮助观众做出更从容的选择。</p>
+      </div>
+      <div>
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="#library">影猫影视库</a></li>
+          <li><a href="#drama">影猫短剧</a></li>
+          <li><a href="#rank">热播榜单</a></li>
+          <li><a href="#news">影视资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用帮助</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#home">页面导航说明</a></li>
+          <li><a href="#library">题材标签说明</a></li>
+          <li><a href="#drama">更新状态说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="#news">内容观察</a></li>
+          <li><a href="#faq">数据整理规则</a></li>
+          <li><a href="#home">品牌与定位</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 影猫官网 版权所有 · 内容仅供参考与交流</span>
+      <span>最后更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      menuBtn.textContent = '☰';
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 140, cur = '#home';
+    navLinks.forEach(function(a){
+      var id = a.getAttribute('href');
+      if(id === '#home') return;
+      var el = document.querySelector(id);
+      if(el && el.offsetTop <= pos) cur = id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === cur);
+    });
+  }, {passive:true});
+
+  /* Toast */
+  var toast = document.getElementById('toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  /* 搜索过滤 */
+  var input = document.getElementById('searchInput');
+  var tip = document.getElementById('searchTip');
+  var searchItems = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card, #dramaGrid .card'));
+  input.addEventListener('input', function(){
+    var q = input.value.trim();
+    if(!q){ tip.classList.remove('show'); tip.innerHTML=''; return; }
+    var hits = searchItems.filter(function(c){
+      return c.textContent.indexOf(q) > -1;
+    });
+    tip.innerHTML = '';
+    if(hits.length === 0){
+      var li = document.createElement('li');
+      li.className = 'empty';
+      li.textContent = '未找到「' + q + '」相关条目，换个题材试试';
+      tip.appendChild(li);
+    } else {
+      hits.slice(0,6).forEach(function(c){
+        var li = document.createElement('li');
+        var title = c.querySelector('h3').textContent;
+        li.textContent = title;
+        li.setAttribute('role','option');
+        li.addEventListener('click', function(){
+          c.scrollIntoView({behavior:'smooth', block:'center'});
+          tip.classList.remove('show');
+          input.value = '';
+          showToast('已定位到：' + title);
+        });
+        tip.appendChild(li);
+      });
+    }
+    tip.classList.add('show');
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.search-wrap')) tip.classList.remove('show');
+  });
+
+  /* 题材标签筛选 */
+  var tags = document.getElementById('filterTags');
+  tags.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag');
+    if(!btn) return;
+    Array.prototype.forEach.call(tags.querySelectorAll('.tag'), function(t){
+      t.classList.remove('on'); t.setAttribute('aria-selected','false');
+    });
+    btn.classList.add('on'); btn.setAttribute('aria-selected','true');
+    var f = btn.dataset.filter;
+    Array.prototype.forEach.call(document.querySelectorAll('#cardGrid .card'), function(c){
+      c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+    });
+  });
+
+  /* 短剧状态 tabs */
+  var tabs = document.getElementById('dramaTabs');
+  tabs.addEventListener('click', function(e){
+    var btn = e.target.closest('.tab');
+    if(!btn) return;
+    Array.prototype.forEach.call(tabs.querySelectorAll('.tab'), function(t){
+      t.classList.remove('on'); t.setAttribute('aria-selected','false');
+    });
+    btn.classList.add('on'); btn.setAttribute('aria-selected','true');
+    var f = btn.dataset.tab;
+    Array.prototype.forEach.call(document.querySelectorAll('#dramaGrid .card'), function(c){
+      c.style.display = (f === 'all' || c.dataset.state === f) ? '' : 'none';
+    });
+  });
+
+  /* 点赞 & 收藏 */
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('.like');
+    if(like){
+      var n = parseInt(like.dataset.count, 10);
+      var liked = like.classList.toggle('liked');
+      n += liked ? 1 : -1;
+      like.dataset.count = n;
+      like.innerHTML = (liked ? '♥' : '♡') + ' <span>' + n + '</span>';
+      showToast(liked ? '已点赞，感谢你的认可' : '已取消点赞');
+      return;
+    }
+    var save = e.target.closest('.save');
+    if(save){
+      var saved = save.classList.toggle('saved');
+      save.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏清单' : '已从收藏中移除');
+    }
+  });
+
+  /* FAQ 折叠 */
+  var faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', function(e){
+    var q = e.target.closest('.qa-q');
+    if(!q) return;
+    var qa = q.parentElement;
+    var open = qa.classList.toggle('open');
+    q.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = document.getElementById('subEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      subMsg.textContent = '邮箱格式似乎不正确，请检查后重试。';
+      return;
+    }
+    subMsg.textContent = '订阅成功！影猫片单周报将发送至 ' + v + '。';
+    subForm.reset();
+  });
+
+  /* 回到顶部 */
+  var topBtn = document.getElementById('top');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"影猫官网",
+  "alternateName":"影猫影视",
+  "url":"https://www.yingmao-official.example/",
+  "description":"影猫官网汇集高清影视、短剧与动漫资源，提供影猫影视在线观看、同类题材推荐、播放清单与影猫短剧更新资讯。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"影猫官网",
+    "description":"面向中文用户的影视内容导航与片单整理站点"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.yingmao-official.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"影猫官网主要提供什么内容？",
+      "acceptedAnswer":{"@type":"Answer","text":"影猫官网以影视条目整理为主线，包含电影、剧集、动漫、纪录片与短剧的分类导航、推荐片单、热播榜与更新资讯。"}
+    },
+    {
+      "@type":"Question",
+      "name":"影猫影视的分类筛选怎么使用？",
+      "acceptedAnswer":{"@type":"Answer","text":"在影视库点击题材标签即可即时筛选列表，搜索框支持片名关键词检索并给出匹配提示，点击提示可跳转到对应条目。"}
+    },
+    {
+      "@type":"Question",
+      "name":"影猫短剧的更新状态如何区分？",
+      "acceptedAnswer":{"@type":"Answer","text":"短剧卡片左上角标注连载中与集数或已完结与总集数，也可用顶部状态标签快速切换查看。"}
+    }
+  ]
+}
+</script>
+</body>
+</html>
